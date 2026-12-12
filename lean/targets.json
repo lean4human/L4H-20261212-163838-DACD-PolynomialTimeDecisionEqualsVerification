@@ -31,8 +31,8 @@
         "locator": "The P versus NP Problem, Section 1, Problem Statement and adjacent definitions, Clay PDF printed pp. 1–2. The question appears on printed p. 2. The Turing machine model is defined in the appendix, printed pp. 9–10.",
         "path": "README.md",
         "prior_credit": "Stephen Cook authored the official Clay problem description. It credits Cook, Karp, and Levin for distinct early developments in NP-completeness and universal search problems. The Formal Conjectures authors provide a reference formalization of the class-separation direction.",
-        "revision": "547d3a26a22157a271c45449059d76fac59b8a3a",
-        "sha256": "a2a69276e0433af6164b79992e0d01a56bf3018be86566221617139c952cb75e"
+        "revision": "3d9d48135e797e1543727670bbe5148533431b68",
+        "sha256": "cdbd93dc2facf832bb5670e883a580603202443b2f876d2d92cd01b53f928f71"
       },
       "state": "preparing",
       "target_digest": "6b5bce50c400e10ae4505933ce0a2aa8f31656e1f52b3d6495e74bf135178538"
