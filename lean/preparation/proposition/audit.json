@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "所有语言均在范围内，包括空语言、全集语言以及只涉及空串的语言。",
+      "clause": "en-question",
+      "conclusion": "相等的证明给出肯定回答。其否定给出否定回答，并结合已知包含关系推出存在属于 NP 而不属于 P 的语言。",
+      "definitions": "cookP 是确定性多项式时间语言类，cookNP 是有多项式时间检验关系和多项式长度证书的语言类。",
+      "dependencies": "依赖 cookP、cookNP 的本地定义，反向解释用 Cook 第 1 节给出的 P 包含于 NP。",
+      "hypotheses": "确定性判定与检验以及证书长度条件均由类定义表达。目标本身没有额外假设。",
+      "nonvacuity": "类相等需要对任意语言建立双向成员关系。已有包含关系仍留下反向的完整开放问题。",
+      "quantifiers": "等式比较二元字母表上所有语言的类成员关系，每个 NP 语言均在问句范围内。",
+      "scope_and_credit": "Cook 官方题文第 1 节印刷第 2 页直接询问等式。Formal Conjectures 固定的分离声明是相反方向的参考形式化。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "所有语言均在范围内，包括空语言、全集语言以及只涉及空串的语言。",
+      "clause": "zh-question",
+      "conclusion": "相等的证明给出肯定回答。其否定给出否定回答，并结合已知包含关系推出存在属于 NP 而不属于 P 的语言。",
+      "definitions": "cookP 是确定性多项式时间语言类，cookNP 是有多项式时间检验关系和多项式长度证书的语言类。",
+      "dependencies": "依赖 cookP、cookNP 的本地定义，反向解释用 Cook 第 1 节给出的 P 包含于 NP。",
+      "hypotheses": "确定性判定与检验以及证书长度条件均由类定义表达。目标本身没有额外假设。",
+      "nonvacuity": "类相等需要对任意语言建立双向成员关系。已有包含关系仍留下反向的完整开放问题。",
+      "quantifiers": "等式比较二元字母表上所有语言的类成员关系，每个 NP 语言均在问句范围内。",
+      "scope_and_credit": "Cook 官方题文第 1 节印刷第 2 页直接询问等式。Formal Conjectures 固定的分离声明是相反方向的参考形式化。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空输入的纸带初始读空白。提前进入终态会保持原配置，超时仍未停机则不满足判定器条件。",
+      "clause": "en-p-decider",
+      "conclusion": "在输入长度的 k 次幂加 k 步后必须处于接受或拒绝态，且接受当且仅当输入属于语言。终态配置固定，因而等价于至多该时限停机。",
+      "definitions": "Fin 给出有限符号集和状态集，输入编码单射且用 some 区别于纸带空白。cookStep 以状态和读得的符号确定写入、移动与下一状态。",
+      "dependencies": "Mathlib 的 Tape、Dir 和自然数递归提供纸带操作与有界迭代。cookP 将该判定器谓词实例化在 List Bool 上。",
+      "hypotheses": "初态、接受态和拒绝态两两不同。转移确定，纸带双向。每个输入共用同一个自然数指数。",
+      "nonvacuity": "接受态或拒绝态均可在第一步到达。固定指数一给所有长度留出至少一步。",
+      "quantifiers": "对固定语言先选有限符号集、状态集、编码、初态、两个终态、转移函数和指数 k，再量化所有输入。",
+      "scope_and_credit": "Cook 第 1 节印刷第 1–2 页的最坏情形时限按所有单个输入逐一检查。附录第 9–10 页给出初始配置、转移和停机定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空输入的纸带初始读空白。提前进入终态会保持原配置，超时仍未停机则不满足判定器条件。",
+      "clause": "zh-p-decider",
+      "conclusion": "在输入长度的 k 次幂加 k 步后必须处于接受或拒绝态，且接受当且仅当输入属于语言。终态配置固定，因而等价于至多该时限停机。",
+      "definitions": "Fin 给出有限符号集和状态集，输入编码单射且用 some 区别于纸带空白。cookStep 以状态和读得的符号确定写入、移动与下一状态。",
+      "dependencies": "Mathlib 的 Tape、Dir 和自然数递归提供纸带操作与有界迭代。cookP 将该判定器谓词实例化在 List Bool 上。",
+      "hypotheses": "初态、接受态和拒绝态两两不同。转移确定，纸带双向。每个输入共用同一个自然数指数。",
+      "nonvacuity": "接受态或拒绝态均可在第一步到达。固定指数一给所有长度留出至少一步。",
+      "quantifiers": "对固定语言先选有限符号集、状态集、编码、初态、两个终态、转移函数和指数 k，再量化所有输入。",
+      "scope_and_credit": "Cook 第 1 节印刷第 1–2 页的最坏情形时限按所有单个输入逐一检查。附录第 9–10 页给出初始配置、转移和停机定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "证书可为空。输入长度为零或一时仍使用字面上的幂界。对替换证书字母表时出现的短输入，检验器可按有限个词单独处理，并使用空证书。",
+      "clause": "en-np-certificates",
+      "conclusion": "输入属于语言当且仅当有一个满足这两项条件的证书。否定实例不允许有同时满足两项条件的证书。",
+      "definitions": "证书为 List Bool，证书长度至多是输入长度的固定次幂。稿中 d 与 Lean 中 k 是同一个局部参数的不同名字。",
+      "dependencies": "使用 cookCheckingLanguage 与 cookHasPolynomialTimeDecider 表达检验关系的全域多项式时间判定。",
+      "hypotheses": "关联的检验语言具有确定性多项式时间判定器。长度界与关系成立须同时满足。",
+      "nonvacuity": "空证书可见证用判定器直接识别的肯定输入，原文 P 包含于 NP 的构造因此也适用于这里。",
+      "quantifiers": "每个语言先取一个关系和一个指数。在任意输入的成员关系等价式内，证书是存在量化的。",
+      "scope_and_credit": "Cook 第 1 节印刷第 2 页的检验关系与证书定义，保留固定指数、全称输入及双向等价。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "证书可为空。输入长度为零或一时仍使用字面上的幂界。对替换证书字母表时出现的短输入，检验器可按有限个词单独处理，并使用空证书。",
+      "clause": "zh-np-certificates",
+      "conclusion": "输入属于语言当且仅当有一个满足这两项条件的证书。否定实例不允许有同时满足两项条件的证书。",
+      "definitions": "证书为 List Bool，证书长度至多是输入长度的固定次幂。稿中 d 与 Lean 中 k 是同一个局部参数的不同名字。",
+      "dependencies": "使用 cookCheckingLanguage 与 cookHasPolynomialTimeDecider 表达检验关系的全域多项式时间判定。",
+      "hypotheses": "关联的检验语言具有确定性多项式时间判定器。长度界与关系成立须同时满足。",
+      "nonvacuity": "空证书可见证用判定器直接识别的肯定输入，原文 P 包含于 NP 的构造因此也适用于这里。",
+      "quantifiers": "每个语言先取一个关系和一个指数。在任意输入的成员关系等价式内，证书是存在量化的。",
+      "scope_and_credit": "Cook 第 1 节印刷第 2 页的检验关系与证书定义，保留固定指数、全称输入及双向等价。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空输入或空证书允许标记出现在首尾，二者均空时编码为单个标记。零个或多个标记均无法来自该拼接。",
+      "clause": "en-checking-language",
+      "conclusion": "检验语言恰为关系所接受的单分隔符编码集合。",
+      "definitions": "字符串由输入的 some 编码、一个 none 和证书的 some 编码拼接而成。此处的 none 是检验字母表中的合法标记。",
+      "dependencies": "Option Bool 构造分隔符。进入图灵机后分隔符由 some (encode none) 表示，纸带空白由外层 none 表示。",
+      "hypotheses": "两个组成字符串均为二元字符串，且独立的标记不出现在任一组成字符串的编码中。整个检验语言由 NP 定义要求可在多项式时间内判定。",
+      "nonvacuity": "任意一对有限二元词都有一个可唯一解码的拼接表示，其长度为两词长度之和加一。",
+      "quantifiers": "检验语言遍历全部三符号字符串。成员由存在一个输入与证书的配对编码且该对属于关系刻画。",
+      "scope_and_credit": "Cook 第 1 节印刷第 2 页的检验语言定义以分隔符连接输入和证书。固定的二元编码保留关系及多项式长度和时间条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空输入或空证书允许标记出现在首尾，二者均空时编码为单个标记。零个或多个标记均无法来自该拼接。",
+      "clause": "zh-checking-language",
+      "conclusion": "检验语言恰为关系所接受的单分隔符编码集合。",
+      "definitions": "字符串由输入的 some 编码、一个 none 和证书的 some 编码拼接而成。此处的 none 是检验字母表中的合法标记。",
+      "dependencies": "Option Bool 构造分隔符。进入图灵机后分隔符由 some (encode none) 表示，纸带空白由外层 none 表示。",
+      "hypotheses": "两个组成字符串均为二元字符串，且独立的标记不出现在任一组成字符串的编码中。整个检验语言由 NP 定义要求可在多项式时间内判定。",
+      "nonvacuity": "任意一对有限二元词都有一个可唯一解码的拼接表示，其长度为两词长度之和加一。",
+      "quantifiers": "检验语言遍历全部三符号字符串。成员由存在一个输入与证书的配对编码且该对属于关系刻画。",
+      "scope_and_credit": "Cook 第 1 节印刷第 2 页的检验语言定义以分隔符连接输入和证书。固定的二元编码保留关系及多项式长度和时间条件。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6a4ce13a4331c8ac2e50b92651f98f9151ec0418a0c8f764389541d8220ea950",
+  "repository": "lean4human/L4H-20261212-163838-DACD-PolynomialTimeDecisionEqualsVerification",
+  "reviewer_operation": "site-review-vLDPByzmxEo-_Qmp9o6A3Yujge6LGijZR4fPocwZ6lg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Clay PDF 第 1 节印刷第 2 页的完整问句为“Problem Statement. Does P = NP?”。附录第 9–10 页规定了有限状态与纸带字母表、确定性转移以及接受和拒绝终态。冻结目标依这些规则逐步模拟单带机，在给定时限内判定语言。检验器在全部检验字符串上按多项式时限停机。每个语言固定检验关系及证书长度指数，再对所有输入检查成员关系的双向等价。Cook 在第 2 页说明输入字母表可取二元。证书的定长二元编码带来的常数倍长度开销，在输入长度至少为二时可提高指数吸收。长度为零或一的有限个输入，可由检验器单独判定并使用空证书。原文还给出 P 包含于 NP，故双语题面询问的 NP 包含于 P 与冻结的类相等命题等价。证明该等式或其否定可分别回答原题的两种可能答案。第 5 版管理详情的历史归属指向 Clay 官网住房示例段末句，该句明确记载 Stephen Cook 与 Leonid Levin 于 1971 年独立提出该问题。",
+  "source_digest": "cdbd93dc2facf832bb5670e883a580603202443b2f876d2d92cd01b53f928f71",
+  "target_id": "proposition"
+}

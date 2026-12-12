@@ -24,6 +24,30 @@
           "value": "本题询问多项式时间验证是否会对所有语言导出多项式时间判定。以类相等为目标，可分别核验肯定与否定两种答案。"
         }
       },
+      "review": {
+        "boundary_cases": "量化包含空输入与空证书。空输入从空白纸带开始。长度上界按自然数幂求值，包含指数为零的情况。检验器在全部检验字母表字符串上终止，缺少分隔符或含多个分隔符的编码既不满足检验语言定义，也必须在时限内被拒绝。",
+        "correspondence": {
+          "conclusion": "冻结命题是以两个语言类相等为结论的闭合命题。证明或否证该相等式分别回答原问的是与否。",
+          "correspondence": "题面的全称问法给出 NP 包含于 P 的方向。Cook 第 1 节第 2 页同时给出 P 包含于 NP，以原判定器检验输入并允许空证书即可，因此等价于 Lean 冻结的类相等。",
+          "definitions": "cookStep 与 cookHasPolynomialTimeDecider 实现单条双向纸带上的确定性判定。cookCheckingLanguage 实现带分隔符的字符串配对。cookP 与 cookNP 按原定义收集语言。",
+          "hypotheses": "每个语言的机器和时间指数固定后用于其所有有限输入。NP 中检验关系及证书长度指数对同一语言固定，证书按每个输入选取。",
+          "reviewer": "site-review-vLDPByzmxEo-_Qmp9o6A3Yujge6LGijZR4fPocwZ6lg",
+          "scope": "原题允许选择任何至少含两个符号的固定有限输入字母表，原文说明可取二元字母表。对证书字母表用定长二元编码。对长度至少为二的输入，固定倍数的证书长度开销可提高指数吸收。对长度为零或一的有限个输入，可在检验器中单独核查其成员关系并用空证书。",
+          "source_statement": "Stephen Cook 的官方题文第 1 节印刷第 2 页，原问为“Problem Statement. Does P = NP?”。前两页给出判定和检验关系定义，附录第 9–10 页给出图灵机语义。"
+        },
+        "dependencies": "冻结目标只导入 Mathlib.Computability.TuringMachine.Tape 与 Mathlib.Data.Set.Basic。上游 P_ne_NP 用于比对否定方向。Lean elaboration 与准入待同一冻结坐标的正式题仓回执。",
+        "domains": "语言是 List Bool 上的任意集合，检验关系定义在两个二元字符串上。检验语言的 Option Bool 有两个普通符号和一个分隔符。任一输入符号都以外层 some 上带，纸带空白是外层 none。",
+        "evidence": {
+          "audit_sha256": "2d57ac5d207ae07a0571f68507fc669c736226e14562f97a3b0fb2bc0ba3ecde",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6a4ce13a4331c8ac2e50b92651f98f9151ec0418a0c8f764389541d8220ea950"
+        },
+        "nonvacuity": "二元域有任意长度的词，候选机器可实际接受或拒绝。取一个总在第一步进入接受态的三状态机与指数一，可判定全集语言，再取检验器接受恰含一个标记的编码并用空证书，可使该语言也属于 NP。目标比较任意语言的类成员关系。",
+        "preparer": "site-publication-3d9d48135e797e1543727670bbe5148533431b68",
+        "reviewer": "site-review-vLDPByzmxEo-_Qmp9o6A3Yujge6LGijZR4fPocwZ6lg",
+        "source_sha256": "cdbd93dc2facf832bb5670e883a580603202443b2f876d2d92cd01b53f928f71",
+        "target_digest": "6b5bce50c400e10ae4505933ce0a2aa8f31656e1f52b3d6495e74bf135178538"
+      },
       "source": {
         "authors": [
           "Stephen Cook"
@@ -34,7 +58,7 @@
         "revision": "3d9d48135e797e1543727670bbe5148533431b68",
         "sha256": "cdbd93dc2facf832bb5670e883a580603202443b2f876d2d92cd01b53f928f71"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6b5bce50c400e10ae4505933ce0a2aa8f31656e1f52b3d6495e74bf135178538"
     }
   }
